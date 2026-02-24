@@ -161,7 +161,7 @@ const Home = () => {
       duration: 'Jun 2024 - Aug 2024',
       type: 'Internship',
       achievements: [
-        'Developed and deployed 3 major features for the company\'s SaaS platform, improving user engagement by 35%',
+        "Developed and deployed 3 major features for the company's SaaS platform, improving user engagement by 35%",
         'Optimized database queries reducing response time by 40% and improving overall application performance',
         'Collaborated with cross-functional teams to design and implement RESTful APIs serving 50K+ daily requests',
         'Implemented comprehensive unit and integration tests achieving 85% code coverage'
