@@ -1,7 +1,6 @@
 'use client'
 
 import Link from 'next/link'
-import { usePathname } from 'next/navigation'
 import { Menu, X, Moon, Sun } from 'lucide-react'
 import { useState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
@@ -9,16 +8,15 @@ import { motion, AnimatePresence } from 'framer-motion'
 const Navigation = () => {
   const [isOpen, setIsOpen] = useState(false)
   const [isDark, setIsDark] = useState(true)
-  const pathname = usePathname()
 
   const navItems = [
-    { href: '/', label: 'Home' },
-    { href: '/about', label: 'About' },
-    { href: '/skills', label: 'Skills' },
-    { href: '/projects', label: 'Projects' },
-    { href: '/experience', label: 'Experience' },
-    { href: '/certifications', label: 'Certifications' },
-    { href: '/contact', label: 'Contact' },
+    { href: '#home', label: 'Home' },
+    { href: '#about', label: 'About' },
+    { href: '#skills', label: 'Skills' },
+    { href: '#projects', label: 'Projects' },
+    { href: '#experience', label: 'Experience' },
+    { href: '#certifications', label: 'Certifications' },
+    { href: '#contact', label: 'Contact' },
   ]
 
   useEffect(() => {
@@ -29,27 +27,35 @@ const Navigation = () => {
     }
   }, [isDark])
 
+  const handleClick = (e, href) => {
+    e.preventDefault()
+    setIsOpen(false)
+    const element = document.querySelector(href)
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth' })
+    }
+  }
+
   return (
     <nav className="fixed top-0 left-0 right-0 z-50 glass border-b border-border/50">
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <Link href="/" className="text-xl font-bold gradient-text">
+          <a href="#home" onClick={(e) => handleClick(e, '#home')} className="text-xl font-bold gradient-text">
             Portfolio
-          </Link>
+          </a>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
-              <Link
+              <a
                 key={item.href}
                 href={item.href}
-                className={`text-sm transition-colors hover:text-primary ${
-                  pathname === item.href ? 'text-primary' : 'text-muted-foreground'
-                }`}
+                onClick={(e) => handleClick(e, item.href)}
+                className="text-sm transition-colors hover:text-primary text-muted-foreground"
               >
                 {item.label}
-              </Link>
+              </a>
             ))}
             <button
               onClick={() => setIsDark(!isDark)}
@@ -92,16 +98,14 @@ const Navigation = () => {
           >
             <div className="container mx-auto px-4 py-4 space-y-4">
               {navItems.map((item) => (
-                <Link
+                <a
                   key={item.href}
                   href={item.href}
-                  onClick={() => setIsOpen(false)}
-                  className={`block py-2 text-sm transition-colors hover:text-primary ${
-                    pathname === item.href ? 'text-primary' : 'text-muted-foreground'
-                  }`}
+                  onClick={(e) => handleClick(e, item.href)}
+                  className="block py-2 text-sm transition-colors hover:text-primary text-muted-foreground"
                 >
                   {item.label}
-                </Link>
+                </a>
               ))}
             </div>
           </motion.div>
